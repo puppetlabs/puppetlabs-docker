@@ -1029,6 +1029,8 @@ This module supports:
 * Debian 9.0
 * Debian 10
 * Debian 11
+* Debian 12
+* Debian 13
 * Ubuntu 18.04
 * Ubuntu 20.04
 * Ubuntu 22.04
