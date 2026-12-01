@@ -315,7 +315,12 @@ def get_defaults(_facts)
                          when 'Debian'
                            case _facts[:os]['name']
                            when 'Debian'
-                             ['cgroupfs-mount']
+                             case _facts[:os]['distro']['codename']
+                             when 'bullseye', 'bookworm'
+                               ['cgroupfs-mount']
+                             else
+                               []
+                             end
                            when 'Ubuntu'
                              ['cgroup-lite', 'apparmor']
                            else
