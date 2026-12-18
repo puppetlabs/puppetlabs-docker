@@ -138,11 +138,13 @@ Facter.add(:docker) do
         docker_network_names.each do |network|
           inspect = JSON.parse(Facter::Core::Execution.execute("#{docker_command} network inspect #{network}", timeout: 90))
           docker['network'][network] = inspect[0]
-          network_id = if docker['network'][network]['Id'].nil?
-                         docker['network'][network]['id'][0..11]
-                       else
-                         docker['network'][network]['Id'][0..11]
-                       end
+          # Docker returns `Id`; Podman's Docker compatibility layer returns `id`.
+          # Podman names its bridges podman0, podman1, ... rather than br-<id>, so
+          # managed_interfaces stays empty under Podman.
+          network_id = (docker['network'][network]['Id'] || docker['network'][network]['id']).to_s[0..11]
+          # An empty id would match every interface below, so skip the network.
+          next if network_id.empty?
+
           interfaces.each do |iface|
             docker['network']['managed_interfaces'][iface] = network if %r{#{network_id}}.match?(iface)
           end

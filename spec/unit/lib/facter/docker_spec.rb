@@ -80,6 +80,37 @@ describe 'Facter::Util::Fact' do
     end
   end
 
+  describe 'docker fact with Podman network inspect output' do
+    before :each do
+      allow(Facter.fact(:interfaces)).to receive(:value).and_return('podman0,eth0,lo')
+      allow(Facter::Core::Execution).to receive(:execute).with("#{docker_command} network ls | tail -n +2", timeout: 90)
+                                                         .and_return(File.read(fixtures('facts', 'podman_network_list')))
+      allow(Facter::Core::Execution).to receive(:execute).with("#{docker_command} network inspect podman", timeout: 90)
+                                                         .and_return(File.read(fixtures('facts', 'podman_network_inspect_podman')))
+    end
+
+    it 'resolves using the lowercase id key' do
+      expect(Facter.fact(:docker).value['network']).to include(
+        'podman' => include('id' => '2f259bab93aaaaa2542ba43ef33eb990d0999ee1b9924b557b7be53c0b7a1bb9'),
+        'managed_interfaces' => {},
+      )
+    end
+  end
+
+  describe 'docker fact with a network that has no id' do
+    before :each do
+      allow(Facter.fact(:interfaces)).to receive(:value).and_return('podman0,eth0,lo')
+      allow(Facter::Core::Execution).to receive(:execute).with("#{docker_command} network ls | tail -n +2", timeout: 90)
+                                                         .and_return(File.read(fixtures('facts', 'podman_network_list')))
+      allow(Facter::Core::Execution).to receive(:execute).with("#{docker_command} network inspect podman", timeout: 90)
+                                                         .and_return('[{"name": "podman"}]')
+    end
+
+    it 'skips the network instead of matching every interface' do
+      expect(Facter.fact(:docker).value['network']).to include('managed_interfaces' => {})
+    end
+  end
+
   describe 'docker client version' do
     before(:each) do
       docker_version = File.read(fixtures('facts', 'docker_version'))
