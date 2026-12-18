@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](http://semver.org).
 
+## [v10.7.0](https://github.com/puppetlabs/puppetlabs-docker/tree/v10.7.0) - 2026-12-18
+
+[Full Changelog](https://github.com/puppetlabs/puppetlabs-docker/compare/v10.6.0...v10.7.0)
+
+### Added
+
+- Debian 12 & 13 support [#1098](https://github.com/puppetlabs/puppetlabs-docker/pull/1098) ([alaunay](https://github.com/alaunay))
+
+### Fixed
+
+- Update docker.rb for Podman [#994](https://github.com/puppetlabs/puppetlabs-docker/pull/994) ([adamboutcher](https://github.com/adamboutcher))
+
 ## [v10.6.0](https://github.com/puppetlabs/puppetlabs-docker/tree/v10.6.0) - 2026-11-25
 
 [Full Changelog](https://github.com/puppetlabs/puppetlabs-docker/compare/v10.5.0...v10.6.0)
